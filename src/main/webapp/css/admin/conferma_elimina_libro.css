@@ -1,0 +1,101 @@
+/* ADMIN - CONFERMA ELIMINAZIONE LIBRO */
+
+/* Contenitore principale */
+.admin-container {
+    max-width: 500px;
+    margin: 50px auto;
+    padding: 25px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    text-align: center;
+}
+
+/* Titolo */
+.admin-container h2 {
+    font-size: 1.6em;
+    color: #222;
+    margin-bottom: 20px;
+}
+
+/* Dettagli libro */
+.admin-container p {
+    font-size: 1.1em;
+    margin-bottom: 25px;
+}
+
+/* Pulsanti */
+.admin-container .form-actions {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.admin-container .form-actions button,
+.admin-container .form-actions a {
+    padding: 10px 15px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* Pulsante conferma */
+.admin-container .form-actions .btn-confirm {
+    background: #ff4d4d;
+    color: #fff;
+    border: none;
+}
+
+.admin-container .form-actions .btn-confirm:hover {
+    background: #e63939;
+}
+
+/* Pulsante annulla */
+.admin-container .form-actions .btn-cancel {
+    background: #ccc;
+    color: #222;
+}
+
+.admin-container .form-actions .btn-cancel:hover {
+    background: #bbb;
+}
+
+/*
+   MEDIA QUERIES: CONFERMA ELIMINAZIONE
+ */
+@media (max-width: 768px) {
+    .admin-container {
+        width: 90%;
+        margin: 30px auto;
+        padding: 20px;
+    }
+
+    .admin-container .form-actions {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .admin-container .form-actions button,
+    .admin-container .form-actions a {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .admin-container {
+        width: 95%;
+        padding: 15px;
+    }
+
+    .admin-container h2 {
+        font-size: 1.4em;
+    }
+
+    .admin-container p {
+        font-size: 1em;
+    }
+}

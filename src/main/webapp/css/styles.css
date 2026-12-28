@@ -1,0 +1,347 @@
+/*
+   STILI GLOBALI
+ */
+html, body {
+    margin: 0 !important; /* Rimuovo margini di default del browser */
+    padding: 0 !important; /* Rimuovo padding di default del browser */
+    font-family: Arial, sans-serif;
+    background: #f9f9f9;
+    color: #333;
+
+    /* Sticky Footer fix */
+    height: 100%; /* Necessario per sticky footer */
+    display: flex; /* Flexbox verticale per header/content/footer */
+    flex-direction: column; /* Disposizione verticale dei figli */
+}
+
+a {
+    text-decoration: none;  /* Rimuovo sottolineatura link */
+    color: inherit; /* Link eredita colore dal contesto */
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto; /* Centro il contenitore orizzontalmente */
+    padding: 0 20px;
+}
+
+/* Wrapper che contiene il main content */
+.content-wrapper {
+    flex: 1; /* Spinge il footer in basso quando la pagina è corta */
+}
+
+/*
+   HEADER E MENU
+ */
+.menu-container {
+    display: flex;   /* Flexbox orizzontale */
+    align-items: center; /* Centra verticalmente logo e menu */
+    justify-content: space-between; /* Logo a sinistra, menu a destra */
+    background: #222;
+    padding: 10px 20px !important; /* Padding interno */
+    margin: 0 !important; /* Nessun margine esterno */
+    color: #fff;
+    flex-wrap: wrap; /* Permette al menu di andare a capo su schermi piccoli */
+}
+
+/* Container logo */
+.menu-container .logo-title {
+    display: flex; /* Flexbox per logo e testo */
+    align-items: center;   /* Allinea verticalmente */
+    height: 80px; /* altezza del menu */
+}
+
+/* Navbar */
+nav ul {
+    list-style: none; /* Rimuove i pallini della lista */
+    display: flex; /* Lista orizzontale */
+    gap: 20px; /* Spazio tra i link */
+    margin: 0;
+    padding: 0;
+}
+
+nav ul li {
+    position: relative; /* Necessario per posizionare il sottomenu */
+}
+
+nav ul li a {
+    color: #fff;
+    text-decoration: none;
+    padding: 8px 12px;
+    display: block; /* Rende l'intera area cliccabile */
+    transition: background 0.3s ease;
+}
+
+nav ul li a:hover {
+    background: #ff9900;
+    border-radius: 4px;
+}
+
+/* Sottomenu */
+nav ul li ul {
+    display: none; /* Nascosto di default */
+    position: absolute;  /* Posizionato rispetto al genitore */
+    top: 100%;  /* Sotto il link principale */
+    left: 0;
+    background: #333;
+    padding: 8px 0;
+    list-style: none;
+    margin: 0;
+    min-width: 180px;
+    border-radius: 4px;
+    z-index: 1000; /* Sopra altri elementi */
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+}
+
+nav ul li ul li a:hover {
+    background: #ff9900;
+}
+
+nav ul li:hover > ul {
+    display: block; /* Mostra il sottomenu al passaggio del mouse */
+}
+
+/*
+   FORM DI RICERCA
+  */
+.search-form {
+    display: flex; /* Flexbox orizzontale */
+    flex-wrap: wrap; /* Permette di andare su più righe */
+    margin: 10px 0;  /* Spazio verticale */
+}
+
+.search-form input {
+    flex: 1; /* Input occupa tutto lo spazio disponibile */
+    min-width: 180px;
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+.search-form button {
+    padding: 8px 14px;
+    margin-left: 6px;
+    border: none;
+    border-radius: 6px;
+    background: #ff9900;
+    color: #fff;
+    cursor: pointer; /* Puntatore al passaggio */
+    transition: background 0.3s ease;
+}
+
+.search-form button:hover {
+    background: #e68a00;
+}
+
+/*
+   BOTTONI AREA UTENTE
+  */
+.barra-ricerca .btn {
+    background: #444;
+    color: #fff;
+    padding: 5px 10px;
+    margin-left: 5px;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: background 0.3s ease;
+}
+
+.barra-ricerca .btn:hover {
+    background: #ff9900;
+}
+
+/*
+   HAMBURGER (solo mobile)
+*/
+.hamburger {
+    display: none; /* default nascosto */
+    font-size: 1.8rem;
+    background: none;
+    border: none;
+    color: #fff;
+    cursor: pointer; /* Puntatore cliccabile */
+}
+
+@media (max-width: 768px) {
+    .hamburger {
+        display: block; /* visibile solo su tablet e mobile */
+    }
+
+    nav ul {
+        display: none; /* menu nascosto su mobile */
+        flex-direction: column;
+        width: 100%;
+    }
+
+    nav ul.active {
+        display: flex; /* attivato via JS, che mostra menu quando attivo */
+    }
+}
+
+/*
+   FOOTER
+*/
+.footer {
+    background: #222;
+    color: #fff;
+    padding: 40px 20px 20px 20px;
+    font-size: 0.95em;
+    margin-top: auto; /* si posiziona sempre in fondo */
+}
+
+.footer-container {
+    display: flex;  /* Flexbox per colonne */
+    flex-wrap: wrap; /* Permette colonne multiple */
+    max-width: 1200px;
+    margin: 0 auto;
+    gap: 40px;
+    justify-content: space-between;
+}
+
+.footer-col {
+    flex: 1 1 200px; /* Flessibile con dimensione minima */
+    min-width: 180px;
+}
+
+.footer-col h4 {
+    font-size: 1.2em;
+    margin-bottom: 10px;
+    color: #ffcc00;
+}
+
+.footer-col p,
+.footer-col ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.footer-col ul li {
+    margin-bottom: 8px;
+}
+
+.footer-col ul li a {
+    color: #fff;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-col ul li a:hover {
+    color: #ff9900;
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 20px;
+    border-top: 1px solid #444;
+    padding-top: 10px;
+    font-size: 0.9em;
+}
+
+/*
+   RESPONSIVE HEADER
+*/
+@media (max-width: 768px) {
+    .menu-container {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    /* Logo centrato sopra */
+    .logo-title {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 10px;
+    }
+
+    /* Hamburger resta a sinistra */
+    .hamburger {
+        align-self: flex-start;
+        margin: 5px 0;
+    }
+
+    /* Navbar subito sotto logo + hamburger */
+    .navbar {
+        order: 2;
+        width: 100%;
+    }
+
+    /* Barra di ricerca full width */
+    .search-form {
+        order: 3;
+        width: 100%;
+        margin-top: 10px;
+    }
+
+    /* Pulsanti (Carrello, Login, ecc.) allineati a destra */
+    .barra-ricerca {
+        order: 4;
+        display: flex;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 10px;
+    }
+}
+
+/*
+   MODULO LOGOUT
+*/
+.modal {
+    position: fixed;               /* copre tutto lo schermo */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);   /* overlay semi-trasparente */
+    display: flex;
+    justify-content: center; /* Centra contenuto */
+    align-items: center;
+    z-index: 2000;                 /* sopra il resto del contenuto */
+}
+
+.modal.hidden {
+    display: none;                 /* stato iniziale: nascosto */
+}
+
+.modal-content {
+    background: #fff;
+    padding: 1.5rem;
+    border-radius: 12px;
+    text-align: center;
+    max-width: 400px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    animation: fadeIn 0.3s ease;   /* animazione di comparsa */
+}
+
+.modal-actions {
+    margin-top: 1rem;
+    display: flex;
+    justify-content: space-around;
+    gap: 1rem;
+}
+
+/* Pulsante di conferma (rosso) */
+.btn.danger {
+    background-color: #e74c3c;
+    color: #fff;
+    padding: 0.6rem 1.2rem;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+}
+
+/* Pulsante di annullamento (grigio) */
+.btn.secondary {
+    background-color: #bdc3c7;
+    color: #2c3e50;
+    padding: 0.6rem 1.2rem;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: scale(0.9);}
+    to   {opacity: 1; transform: scale(1);}
+}

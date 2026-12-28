@@ -1,0 +1,58 @@
+/* Contenitore dei suggerimenti */
+.suggestions-box {
+    position: absolute; /* assoluto rispetto al parent */
+    top: 100%;          /* subito sotto il campo input */
+    left: 0;
+    right: 0;
+    background-color: #fff; /* sfondo bianco */
+    /*border: 1px solid #ccc; !* bordo grigio chiaro *!*/
+    border: none;
+    border-top: none;       /* senza bordo superiore, unito all'input */
+    max-height: 250px;      /* altezza massima */
+    overflow-y: auto;       /* scroll verticale se troppe voci */
+    z-index: 1000;          /* sopra altri elementi */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1); /* leggero ombreggiamento */
+    border-radius: 0 0 8px 8px; /* angoli arrotondati inferiori */
+}
+
+/* Singolo suggerimento */
+.suggestion-item {
+    padding: 10px 15px;
+    cursor: pointer;
+    font-size: 0.95em;
+    color: #333;
+    transition: background-color 0.2s ease;
+}
+
+/* Hover sulla voce */
+.suggestion-item:hover {
+    background-color: #f0f0f0;
+}
+
+/* Messaggio quando non ci sono suggerimenti */
+.suggestion-item.empty {
+    color: #999;
+    font-style: italic;
+    cursor: default;
+}
+
+/* Input della barra di ricerca (opzionale styling extra) */
+#barra-ricerca {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 1em;
+}
+
+/* Responsivo: migliora l’esperienza su mobile */
+@media (max-width: 768px) {
+    .suggestions-box {
+        max-height: 180px;
+        font-size: 0.9em;
+    }
+
+    #barra-ricerca {
+        font-size: 0.95em;
+    }
+}

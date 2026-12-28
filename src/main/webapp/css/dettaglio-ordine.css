@@ -1,0 +1,159 @@
+/*
+   DETTAGLIO ORDINE
+*/
+.dettaglio-container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 0 20px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+}
+
+.dettaglio-container h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 2em;
+    color: #222;
+}
+
+.info-ordine {
+    background: #f9f9f9;
+    border: 1px solid #ccc;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 30px;
+}
+
+.info-ordine p {
+    margin: 8px 0;
+    font-size: 1em;
+    color: #555;
+}
+
+/* Tabella articoli ordine */
+.table-articoli {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.table-articoli th,
+.table-articoli td {
+    padding: 14px;
+    text-align: left;
+    font-size: 0.95em;
+    border-bottom: 1px solid #eee;
+    color: #555;
+}
+
+.table-articoli th {
+    background: #ff9900;
+    color: #fff;
+    font-weight: 600;
+}
+
+.table-articoli tr:nth-child(even) {
+    background: #fff8f0;
+}
+
+/* Evidenziazione prezzo scontato */
+.prezzo-originale {
+    text-decoration: line-through;
+    color: #888;
+    font-style: italic;
+    margin-right: 6px;
+}
+
+.prezzo-scontato {
+    color: #d8000c;
+    font-weight: bold;
+    background-color: #ffe6e6; /* leggero sfondo rosato per evidenziare */
+    padding: 2px 4px;
+    border-radius: 4px;
+}
+
+/* Totale */
+.totale {
+    text-align: right;
+    margin-top: 15px;
+    font-weight: bold;
+    font-size: 1.1em;
+    color: #ff9900;
+}
+
+/* Link bottone */
+.btn {
+    display: inline-block;
+    padding: 8px 16px;
+    background: #0077cc;
+    color: #fff;
+    border-radius: 6px;
+    transition: background 0.3s ease;
+}
+
+.btn:hover {
+    background: #ff9900;
+    color: #fff;
+}
+
+/*
+   MEDIA QUERIES: RESPONSIVE
+    */
+
+/* Tablet */
+@media (max-width: 768px) {
+    .dettaglio-container {
+        padding: 0 15px;
+    }
+
+    .table-articoli th,
+    .table-articoli td {
+        font-size: 0.9em;
+        padding: 10px;
+    }
+
+    .info-ordine p {
+        font-size: 0.95em;
+    }
+
+    .dettaglio-container h1 {
+        font-size: 1.8em;
+    }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .dettaglio-container {
+        padding: 0 10px;
+        margin: 20px auto;
+    }
+
+    .table-articoli {
+        display: block;
+        overflow-x: auto; /* scroll orizzontale per tabelle strette */
+        white-space: nowrap;
+    }
+
+    .table-articoli th,
+    .table-articoli td {
+        font-size: 0.85em;
+        padding: 8px;
+    }
+
+    .info-ordine p {
+        font-size: 0.9em;
+    }
+
+    .dettaglio-container h1 {
+        font-size: 1.6em;
+    }
+
+    .btn {
+        padding: 6px 12px;
+        font-size: 0.9em;
+    }
+}

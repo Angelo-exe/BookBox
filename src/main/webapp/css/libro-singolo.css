@@ -1,0 +1,319 @@
+body {
+    background: #f9f9f9;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+.book-detail-container {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 30px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+.book-detail-container h1 {
+    font-size: 2em;
+    margin-bottom: 20px;
+    color: #222;
+}
+
+.book-detail-container p {
+    margin: 10px 0;
+    font-size: 1.1em;
+    color: #444;
+}
+
+.book-detail-container strong {
+    color: #000;
+}
+
+/* --- LAYOUT IMMAGINE + INFO --- */
+.book-info {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    margin-bottom: 20px;
+}
+
+.preview-img {
+    max-width: 300px;
+    margin: 15px 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+/* immagine di fallback */
+.placeholder-img {
+    width: 300px;
+    height: 400px;
+    background: #ddd;
+    color: #555;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 6px;
+    font-size: 0.9em;
+    text-align: center;
+    padding: 10px;
+}
+
+.book-meta {
+    flex: 1;
+}
+
+/* BLOCCO PREZZO CON SCONTO */
+.price {
+    margin: 15px 0;
+    font-size: 1.2em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.original-price {
+    text-decoration: line-through;
+    color: #888;
+    font-size: 1em;
+}
+
+.discount-percent {
+    color: #e74c3c;
+    font-weight: bold;
+    font-size: 1em;
+}
+
+.discounted-price {
+    color: #27ae60;
+    font-size: 1.4em;
+    font-weight: bold;
+}
+
+.normal-price {
+    color: #222;
+    font-size: 1.2em;
+    font-weight: bold;
+}
+
+/* DISPONIBILITÀ CON QUADRATINO COLORATO */
+.availability {
+    margin: 10px 0;
+    font-size: 1.1em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.dot {
+    width: 14px;
+    height: 14px;
+    display: inline-block;
+    border-radius: 4px; /* quadratino con angoli arrotondati */
+}
+
+.dot.available {
+    background-color: #27ae60; /* verde */
+}
+
+.dot.unavailable {
+    background-color: #e74c3c; /* rosso */
+}
+
+/* FORM E BOTTONI */
+form {
+    margin-top: 20px;
+}
+
+#quantita {
+    width: 70px;
+    padding: 5px;
+    font-size: 1em;
+    margin-right: 10px;
+}
+
+#quantita.errore {
+    border: 2px solid #e74c3c;
+    background-color: #fdecea;
+}
+
+.error-message {
+    color: #e74c3c;
+    font-size: 0.9em;
+    margin-top: 5px;
+}
+
+.btn-add {
+    background: #ff9900;
+    border: none;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1em;
+}
+
+.btn-add:hover:not([disabled]) {
+    background: #e68a00;
+}
+
+.btn-add[disabled] {
+    background: #ccc;
+    cursor: not-allowed;
+}
+
+.back-link {
+    display: inline-block;
+    margin-top: 20px;
+    color: #ff9900;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+/*  TAB DESCRIZIONE / DETTAGLI */
+.tab-buttons {
+    margin-top: 30px;
+    display: flex;
+    gap: 10px;
+}
+
+.tab-buttons button {
+    padding: 8px 16px;
+    border: 1px solid #ccc;
+    background: #f4f4f4;
+    cursor: pointer;
+    border-radius: 6px;
+    font-size: 1em;
+}
+
+.tab-buttons button:hover {
+    background: #eaeaea;
+}
+
+.tab-content {
+    display: none;
+    margin-top: 15px;
+    font-size: 1em;
+    color: #333;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+/* Layout principale: immagine a sinistra, info a destra */
+.book-info {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+}
+
+/* Immagine e placeholder */
+.preview-img, .placeholder-img {
+    max-width: 260px;
+    min-width: 260px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+/* Placeholder più elegante */
+.placeholder-img {
+    background: #e0e0e0;
+    color: #666;
+    font-size: 0.95em;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    height: 380px;
+}
+
+/* Prezzo */
+.price {
+    margin: 10px 0 15px;
+    font-size: 1.2em;
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+}
+.discounted-price {
+    color: #27ae60;
+    font-size: 1.6em;
+}
+.discount-percent {
+    font-size: 1em;
+    background: #fdecea;
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+/* Disponibilità */
+.availability {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 8px 0;
+    font-weight: bold;
+}
+.dot {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+}
+.dot.available {
+    background: #27ae60;
+}
+.dot.unavailable {
+    background: #e74c3c;
+}
+
+/* Pulsanti tabs */
+.tab-buttons {
+    margin-top: 25px;
+    display: flex;
+    gap: 10px;
+}
+.tab-buttons button {
+    border: 1px solid #ccc;
+    background: #f5f5f5;
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.2s;
+}
+.tab-buttons button:hover {
+    background: #eee;
+}
+.tab-buttons button.active {
+    background: #ff9900;
+    color: white;
+    border-color: #ff9900;
+}
+
+/* Contenuto tab */
+.tab-content {
+    margin-top: 15px;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    background: #fafafa;
+}
+
+
+/* MEDIA QUERIES */
+@media (max-width: 768px) {
+    .book-info {
+        flex-direction: column;
+        align-items: center;
+    }
+    .preview-img, .placeholder-img {
+        max-width: 100%;
+    }
+}

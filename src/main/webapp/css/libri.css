@@ -1,0 +1,361 @@
+/*
+   SEZIONE LIBRI
+ */
+.section-libri {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.section-libri h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 2em;
+    color: #333;
+}
+
+/* Contenitore principale: filtri + griglia libri */
+.libri-container {
+    display: flex; /* affianca filtri e griglia */
+    gap: 20px; /* spazio tra colonna filtri e griglia */
+    align-items: flex-start; /* allinea in alto colonna filtri e griglia */
+}
+
+/*
+   COLONNA FILTRI
+ */
+.filters-column {
+    width: 250px;
+    background: #fff;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    flex-shrink: 0; /* non si riduce */
+}
+
+.filters-column h2 {
+    margin-bottom: 15px;
+    font-size: 1.5em;
+}
+
+/* Gruppi di filtri */
+.filter-group {
+    margin-bottom: 15px;
+}
+
+/* Bottone che apre/chiude il filtro */
+.filter-toggle {
+    width: 100%;
+    background: #f0f0f0;
+    border: none;
+    padding: 10px;
+    font-weight: bold;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 6px;
+}
+
+.filter-toggle svg {
+    transition: transform 0.3s ease;
+}
+
+/* Rotazione icona quando attivo */
+.filter-toggle.active svg {
+    transform: rotate(180deg);
+}
+
+/* Contenitore opzioni dei filtri (checkbox/radio) */
+.filter-options {
+    margin-top: 10px;
+    display: none; /* nascosto di default */
+    flex-direction: column;
+    gap: 5px;
+    padding-left: 10px;
+}
+
+.filter-options.open {
+    display: flex; /* mostra le opzioni */
+}
+
+.filter-options label {
+    font-weight: normal;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/*
+   STILE PERSONALIZZATO CHECKBOX / RADIO
+ */
+.filter-options input[type="checkbox"],
+.filter-options input[type="radio"] {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    border: 2px solid #ff9900;
+    border-radius: 4px;
+    display: inline-block;
+    position: relative;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+/* Radio = cerchio */
+.filter-options input[type="radio"] {
+    border-radius: 50%;
+}
+
+/* Stato selezionato */
+.filter-options input[type="checkbox"]:checked,
+.filter-options input[type="radio"]:checked {
+    background-color: #ff9900;
+    border-color: #ff9900;
+}
+
+/* Segno di spunta (checkbox) */
+.filter-options input[type="checkbox"]:checked::after {
+    content: "✔";
+    color: #fff;
+    font-size: 12px;
+    position: absolute;
+    top: -2px;
+    left: 2px;
+}
+
+/* Pallino interno (radio) */
+.filter-options input[type="radio"]:checked::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    background: #fff;
+    border-radius: 50%;
+    position: absolute;
+    top: 3px;
+    left: 3px;
+}
+
+/*
+   GRIGLIA LIBRI
+*/
+.book-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* sempre 4 card per riga su desktop */
+    gap: 20px;
+    flex-grow: 1; /* occupa tutto lo spazio disponibile accanto ai filtri */
+    justify-items: start; /* card allineate a sinistra nella loro colonna */
+}
+
+/*
+   CARD LIBRO
+*/
+.book-card {
+    width: 100%; /* occupa tutta la cella della griglia */
+    max-width: 180px; /* mantiene card compatte */
+    padding: 10px;
+    text-align: center; /* centra solo il contenuto interno della card */
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    position: relative; /* aggiunto per posizionare correttamente il numero */
+}
+
+.book-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 12px rgba(0,0,0,0.15);
+}
+
+.book-card h3 {
+    font-size: 1.1em;
+    margin-bottom: 8px;
+    color: #222;
+}
+
+.book-card p {
+    margin: 5px 0;
+    font-size: 0.95em;
+    color: #555;
+}
+
+.book-card .autore {
+    font-size: 0.95em;
+    color: #666;
+}
+
+.book-card .price {
+    font-weight: bold;
+    color: #ff9900;
+}
+
+/* Prezzo originale sbarrato */
+.original-price {
+    text-decoration: line-through;
+    color: #999;
+    margin-right: 5px;
+    font-size: 0.95em;
+}
+
+/* Percentuale sconto */
+.discount-percent {
+    background: #ff4d4f;
+    color: #fff;
+    font-weight: bold;
+    padding: 2px 5px;
+    border-radius: 4px;
+    margin-right: 5px;
+    font-size: 0.85em;
+}
+
+/* Prezzo finale scontato */
+.discounted-price {
+    color: #ff9900;
+    font-weight: bold;
+    font-size: 1em;
+}
+
+/* Azioni */
+.book-actions {
+    display: flex;
+    justify-content: center; /* centra i pulsanti dentro la card */
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.book-actions .btn-detail,
+.book-actions .btn-cart {
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-size: 0.9em;
+    transition: background 0.2s ease-in;
+}
+
+.book-actions .btn-detail {
+    background: #0077cc;
+    color: #fff;
+    text-decoration: none;
+}
+
+.book-actions .btn-detail:hover {
+    background: #005fa3;
+}
+
+.book-actions .btn-cart {
+    background: #ff9900;
+    color: #fff;
+}
+
+.book-actions .btn-cart:hover {
+    background: #e68a00;
+}
+
+/* Numero progressivo libro (ranking) */
+.rank-number {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: #ff9900;
+    color: #fff;
+    font-weight: bold;
+    padding: 5px 10px;
+    border-radius: 50%;
+    font-size: 1em;
+}
+
+/* Pulsante "Applica filtri" */
+.filters-column .btn-apply-filters {
+    background: #ff9900;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    font-size: 1rem;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background 0.3s ease;
+}
+
+.filters-column .btn-apply-filters:hover {
+    background: #e68a00;
+    color: #fff;
+}
+
+/* Copertina libri */
+.book-card img.book-cover {
+    width: 100%;
+    aspect-ratio: 3/4;
+    object-fit: cover;
+    border-radius: 6px;
+    margin-bottom: 8px;
+}
+
+/* Placeholder immagine libro */
+.placeholder-img {
+    width: 100%;
+    height: 220px;
+    background-color: #f0f0f0;
+    color: #666;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 0.9em;
+    border-radius: 6px;
+    text-align: center;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+/*
+   MEDIA QUERIES RESPONSIVE
+ */
+@media (max-width: 1024px) {
+    .libri-container {
+        flex-direction: column; /* filtri sopra la griglia */
+    }
+
+    .filters-column {
+        width: 100%;
+    }
+
+    .book-grid {
+        grid-template-columns: repeat(3, 1fr); /* 3 card per riga su tablet */
+        justify-items: start;
+    }
+}
+
+@media (max-width: 768px) {
+    .section-libri h1 {
+        font-size: 1.8em;
+    }
+
+    .book-card {
+        padding: 10px;
+    }
+
+    .book-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 card per riga */
+        gap: 15px;
+        justify-items: start;
+    }
+}
+
+@media (max-width: 480px) {
+    .section-libri h1 {
+        font-size: 1.6em;
+    }
+
+    .book-grid {
+        grid-template-columns: 1fr; /* 1 card per riga */
+        gap: 15px;
+        justify-items: start;
+    }
+
+    .book-card {
+        padding: 8px;
+    }
+}

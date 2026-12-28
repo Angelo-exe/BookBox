@@ -1,0 +1,294 @@
+/*
+   CAROSELLO E SEZIONI HOMEPAGE
+ */
+.carousel {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.slides {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+}
+
+.slide {
+    min-width: 100%;
+    box-sizing: border-box;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+/* Slide stile "banner giallo" */
+.testo-slide {
+    background: #ffcc00;
+    color: #000;
+    padding: 80px 20px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 300px;
+}
+
+.testo-slide h2 {
+    font-size: 2.2em;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.testo-slide p {
+    font-size: 1.1em;
+    max-width: 600px;
+    margin: 0 auto 20px;
+}
+
+/* Bottone carosello */
+.btn-slide {
+    background-color: #d4a017;
+    color: #000;
+    padding: 12px 24px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.btn-slide:hover {
+    background-color: #b88c12;
+}
+
+/* Bottoni carosello */
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.5);
+    border: none;
+    color: #fff;
+    font-size: 2rem;
+    cursor: pointer;
+    padding: 5px 10px;
+}
+
+.carousel-btn.prev { left: 10px; }
+.carousel-btn.next { right: 10px; }
+
+/* Indicatori carosello */
+.carousel-indicators {
+    display: flex;
+    justify-content: center;
+    margin-top: 10px;
+}
+
+.carousel-indicators button {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin: 0 4px;
+    border: none;
+    background: #bbb;
+}
+
+.carousel-indicators .active {
+    background: #000;
+}
+
+/*
+   SEZIONE NOSTRI LIBRI
+ */
+.section-libri {
+    padding: 40px 20px;
+}
+
+.section-libri h1 {
+    font-size: 2em;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* Contenitore orizzontale con scroll + bottoni */
+.book-row-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.book-row {
+    display: flex;
+    overflow-x: auto;
+    gap: 20px;
+    padding-bottom: 10px;
+    scroll-snap-type: x mandatory;
+}
+
+.book-row::-webkit-scrollbar {
+    height: 8px;
+}
+
+.book-row::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 4px;
+}
+
+.book-card {
+    flex: 0 0 auto;
+    width: 200px;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 15px;
+    text-align: center;
+    scroll-snap-align: start;
+    transition: transform 0.2s;
+}
+
+.book-card:hover {
+    transform: scale(1.05);
+}
+
+.book-card h3 {
+    font-size: 1.1em;
+    margin-bottom: 5px;
+}
+
+.book-card .autore {
+    font-size: 0.9em;
+    color: #666;
+}
+
+.book-card .price {
+    font-weight: bold;
+    margin: 10px 0;
+    color: #ff9900;
+}
+
+.book-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.book-actions .btn-detail,
+.book-actions .btn-cart {
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-size: 0.9em;
+    transition: background 0.2s ease-in;
+}
+
+.book-actions .btn-detail {
+    background: #0077cc;
+    color: #fff;
+    text-decoration: none;
+}
+
+.book-actions .btn-detail:hover {
+    background: #005fa3;
+}
+
+.book-actions .btn-cart {
+    background: #ff9900;
+    color: #fff;
+}
+
+.book-actions .btn-cart:hover {
+    background: #e68a00;
+}
+
+.more-books {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.more-books .btn-more {
+    background-color: #f4b400;
+    color: #000;
+    padding: 10px 20px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.more-books .btn-more:hover {
+    background-color: #e6b800;
+}
+
+/* Bottoni prev/next per libri */
+.book-btn {
+    background: rgba(0,0,0,0.5);
+    border: none;
+    color: #fff;
+    font-size: 2rem;
+    cursor: pointer;
+    padding: 5px 10px;
+    z-index: 10;
+}
+
+.book-btn.prev {
+    margin-right: 5px;
+}
+
+.book-btn.next {
+    margin-left: 5px;
+}
+
+.book-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+/*
+   MEDIA QUERIES HOMEPAGE
+    */
+@media (max-width: 768px) {
+    .testo-slide {
+        padding: 60px 15px;
+        min-height: 220px;
+    }
+    .testo-slide h2 {
+        font-size: 1.6em;
+    }
+    .testo-slide p {
+        font-size: 1em;
+    }
+    .btn-slide {
+        padding: 10px 20px;
+        font-size: 0.9em;
+    }
+
+    .section-libri h1 {
+        font-size: 1.6em;
+    }
+    .book-card {
+        padding: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .testo-slide {
+        padding: 40px 10px;
+        min-height: 180px;
+    }
+    .testo-slide h2 {
+        font-size: 1.4em;
+    }
+    .testo-slide p {
+        font-size: 0.9em;
+    }
+    .btn-slide {
+        padding: 8px 16px;
+        font-size: 0.85em;
+    }
+
+    .section-libri h1 {
+        font-size: 1.4em;
+    }
+}

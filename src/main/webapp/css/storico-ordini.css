@@ -1,0 +1,133 @@
+/*
+   STORICO ORDINI
+ */
+.storico-container {
+    max-width: 900px;
+    width: 90%;
+    margin: 40px auto;
+    padding: 40px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    box-sizing: border-box;
+}
+
+.storico-container h1 {
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 2em;
+    color: #222;
+}
+
+/* Tabella ordini */
+.table-ordini {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.table-ordini th,
+.table-ordini td {
+    padding: 14px;
+    text-align: left;
+    font-size: 0.95em;
+    border-bottom: 1px solid #eee;
+    color: #555;
+}
+
+.table-ordini th {
+    background: #ff9900;
+    color: #fff;
+    font-weight: 600;
+}
+
+.table-ordini tr:hover {
+    background: #fff3e0;
+}
+
+/* Link dettaglio */
+.table-ordini a {
+    color: #0077cc;
+    font-weight: bold;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.table-ordini a:hover {
+    color: #ff9900;
+}
+
+/* Prezzi storico ordini */
+.prezzo-originale {
+    color: #888;
+    margin-right: 5px;
+}
+
+.prezzo-scontato {
+    color: #e53935;
+    font-weight: bold;
+}
+
+
+/*
+   LINK DI NAVIGAZIONE
+ */
+.cart-links {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.cart-links a {
+    color: #e68a00;
+    text-decoration: none;
+    margin: 0 5px;
+    font-weight: bold;
+}
+
+.cart-links a:hover {
+    text-decoration: underline;
+}
+
+/*
+   MEDIA QUERIES
+*/
+
+/* Tablet */
+@media (max-width: 768px) {
+    .storico-container {
+        width: 95%;
+        padding: 30px;
+    }
+
+    .table-ordini th,
+    .table-ordini td {
+        padding: 10px;
+        font-size: 0.85em;
+    }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .storico-container {
+        width: 95%;
+        padding: 20px;
+        overflow-x: auto; /* scroll orizzontale se necessario */
+    }
+
+    .table-ordini {
+        min-width: 500px; /* mantiene leggibilità */
+    }
+
+    .table-ordini th,
+    .table-ordini td {
+        padding: 8px;
+        font-size: 0.8em;
+    }
+
+    .table-ordini a {
+        font-size: 0.8em;
+    }
+}

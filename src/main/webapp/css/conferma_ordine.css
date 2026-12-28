@@ -1,0 +1,88 @@
+/*
+   CONFERMA ORDINE - STILI BASE
+ */
+body {
+    background: #f9f9f9;
+    font-family: Arial, sans-serif;
+}
+
+.order-container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 20px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+.order-container h1 {
+    margin-bottom: 20px;
+    color: #222;
+    text-align: center;
+}
+
+/* TABELLA ORDINE */
+.order-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+
+.order-table th,
+.order-table td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+    text-align: center;
+}
+
+.order-table th {
+    background: #333;
+    color: #fff;
+}
+
+/* LINK AZIONI */
+.order-links {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.order-links a {
+    text-decoration: none;
+    color: #ff9900;
+    margin: 0 10px;
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+.order-links a:hover {
+    color: #e68a00;
+    text-decoration: underline;
+}
+
+/* VALIDAZIONE INPUT (JS) */
+input.errore {
+    border: 2px solid red;
+    background-color: #ffe6e6;
+}
+
+input.valido {
+    border: 2px solid green;
+    background-color: #e6ffe6;
+}
+
+.error-message {
+    color: red;
+    font-size: 0.9em;
+    margin-top: 4px;
+}
+
+/* MEDIA QUERY */
+@media screen and (max-width: 768px) {
+    .order-container { padding: 15px; margin: 20px; }
+    .order-table th, .order-table td { font-size: 0.9em; padding: 8px; }
+}
+
+@media screen and (max-width: 480px) {
+    .order-container { padding: 10px; }
+    .order-table th, .order-table td { font-size: 0.8em; padding: 6px; }
+}

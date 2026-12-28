@@ -1,0 +1,3 @@
+db.url=jdbc:mysql://localhost:3306/bookbox_database
+db.user=pippo
+db.password=pluto

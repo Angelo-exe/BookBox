@@ -1,0 +1,153 @@
+/*
+   PROFILO UTENTE
+ */
+
+/* Contenitore principale */
+.profile-container {
+    max-width: 800px;      /* leggermente più corto rispetto al full width */
+    width: 90%;            /* occupa buona parte dello schermo */
+    padding: 50px;         /* padding generoso */
+    margin: 40px auto;     /* centrato */
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    box-sizing: border-box;
+}
+
+/* Titolo */
+.profile-container h1 {
+    margin-bottom: 25px;
+    color: #222;
+    text-align: center;
+    font-size: 2em;
+}
+
+/* Info profilo */
+.profile-info {
+    margin-bottom: 20px;
+    padding: 15px;
+    background: #f1f1f1;
+    border-radius: 6px;
+}
+
+.profile-info p {
+    margin: 8px 0;
+}
+
+/* Form aggiornamento */
+.profile-container form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;  /* maggiore spazio verticale */
+}
+
+.profile-container input {
+    width: 100%;
+    padding: 16px 18px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 1em;
+    box-sizing: border-box;
+}
+
+.profile-container button {
+    width: 100%;
+    padding: 16px 20px;
+    background: #ff9900;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1.1em;
+    transition: background 0.3s ease-in-out;
+}
+
+.profile-container button:hover {
+    background: #e68a00;
+}
+
+/* Stati input */
+.profile-container input.errore {
+    border: 2px solid #e74c3c;
+}
+
+.profile-container input.valido {
+    border: 2px solid #2ecc71;
+}
+
+/* Messaggi errore e successo */
+.error-message {
+    color: #e74c3c;
+    font-size: 0.85em;
+    margin-bottom: 10px;
+}
+
+.errore, .messaggio {
+    font-weight: bold;
+}
+
+.errore { color: #e74c3c; }
+.messaggio { color: #2ecc71; }
+
+/* Link azioni */
+.profile-actions {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.profile-actions a {
+    display: inline-block;
+    margin: 0 8px;
+    padding: 12px 18px;
+    border-radius: 6px;
+    background: #ff9900;
+    color: #fff;
+    text-decoration: none;
+    transition: background 0.3s ease-in-out;
+}
+
+.profile-actions a:hover {
+    background: #e68a00;
+}
+
+/*
+   MEDIA QUERIES
+ */
+
+/* Tablet */
+@media (max-width: 768px) {
+    .profile-container {
+        width: 95%;
+        padding: 30px;
+    }
+
+    .profile-container h1 {
+        font-size: 1.8em;
+    }
+
+    .profile-container input,
+    .profile-container button,
+    .profile-actions a {
+        font-size: 0.95em;
+        padding: 12px 14px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .profile-container {
+        width: 90%;
+        padding: 20px;
+    }
+
+    .profile-container h1 {
+        font-size: 1.6em;
+    }
+
+    .profile-container input,
+    .profile-container button,
+    .profile-actions a {
+        font-size: 0.9em;
+        padding: 10px 12px;
+    }
+}

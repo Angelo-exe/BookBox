@@ -1,0 +1,164 @@
+/*
+   ADMIN - MODIFICA UTENTE
+ */
+
+/* Contenitore principale */
+.admin-container {
+    max-width: 700px;
+    margin: 20px auto;
+    padding: 25px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+/* Titolo pagina */
+.admin-container h1 {
+    font-size: 1.8em;
+    margin-bottom: 20px;
+    color: #222;
+    text-align: center;
+}
+
+/* Nav */
+.admin-container nav {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.admin-container nav a {
+    text-decoration: none;
+    margin: 0 8px;
+    padding: 6px 10px;
+    background: #ff9900;
+    color: #fff;
+    border-radius: 6px;
+    transition: background 0.3s ease;
+}
+
+.admin-container nav a:hover {
+    background: #e68a00;
+}
+
+/* Form */
+.form-admin p {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 15px;
+}
+
+.form-admin label {
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.form-admin input[type="text"],
+.form-admin input[type="email"],
+.form-admin select {
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 1em;
+    transition: border 0.3s ease;
+}
+
+/* Messaggi di errore */
+.error-message {
+    color: #e74c3c;
+    font-size: 0.85em;
+    margin-top: 4px;
+}
+
+/* Input con errore o valido */
+.form-admin input.errore,
+.form-admin select.errore {
+    border: 2px solid #e74c3c;
+}
+
+.form-admin input.valido,
+.form-admin select.valido {
+    border: 2px solid #2ecc71;
+}
+
+/* Bottoni form */
+.form-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-start;
+    margin-top: 20px;
+}
+
+.form-buttons button {
+    padding: 8px 14px;
+    background: #ff9900;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.form-buttons button:hover {
+    background: #e68a00;
+}
+
+.form-buttons a {
+    padding: 8px 14px;
+    background: #ccc;
+    color: #222;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: background 0.3s ease;
+}
+
+.form-buttons a:hover {
+    background: #bbb;
+}
+
+/*
+   MEDIA QUERY - RESPONSIVE
+ */
+@media screen and (max-width: 768px) {
+    .admin-container {
+        padding: 15px;
+        margin: 15px;
+    }
+
+    .admin-container h1 {
+        font-size: 1.5em;
+    }
+
+    .form-buttons {
+        flex-direction: column; /* Pulsanti uno sotto l'altro su tablet */
+        gap: 10px;
+    }
+
+    .form-buttons button,
+    .form-buttons a {
+        width: 100%; /* Pulsanti full-width per mobile */
+        text-align: center;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .admin-container {
+        padding: 10px;
+    }
+
+    .admin-container h1 {
+        font-size: 1.3em;
+    }
+
+    .form-admin input[type="text"],
+    .form-admin input[type="email"],
+    .form-admin select {
+        font-size: 0.95em;
+        padding: 6px 8px;
+    }
+
+    .form-buttons button,
+    .form-buttons a {
+        padding: 10px;
+        font-size: 0.95em;
+    }
+}
